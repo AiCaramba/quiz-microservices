@@ -1,6 +1,6 @@
-package com.quiz.collectionservice.dao;
+package com.quiz.collections.dao;
 
-import com.quiz.collectionservice.model.CollectionModel;
+import com.quiz.collections.model.CollectionModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

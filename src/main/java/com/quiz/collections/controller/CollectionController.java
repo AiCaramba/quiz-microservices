@@ -1,6 +1,6 @@
-package com.quiz.collectionservice.controller;
-import com.quiz.collectionservice.dao.CollectionsRepository;
-import com.quiz.collectionservice.model.CollectionModel;
+package com.quiz.collections.controller;
+import com.quiz.collections.dao.CollectionsRepository;
+import com.quiz.collections.model.CollectionModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +15,7 @@ public class CollectionController {
     }
 
     @GetMapping("collections")
-    public ResponseEntity<Object> getAllCollections(@RequestBody CollectionModel body) {
+    public ResponseEntity<Object> getAll(@RequestBody CollectionModel body) {
         try {
             List<CollectionModel> collections = collectionsRepository.findAll();
             return ResponseEntity.ok().body(collections);
@@ -25,7 +25,7 @@ public class CollectionController {
     }
 
     @PostMapping("collections")
-    public ResponseEntity<Object> createCollection(@RequestBody CollectionModel body) {
+    public ResponseEntity<Object> create(@RequestBody CollectionModel body) {
         try {
             collectionsRepository.save(body);
             return ResponseEntity.ok().body(body.id);

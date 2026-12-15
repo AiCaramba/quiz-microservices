@@ -2,9 +2,14 @@ services:
   collections-service:
     image: ${IMAGE_URI}
     container_name: collections-service
-    ports:
-      - "80:8080"
     entrypoint: [ "env-aws-params" ]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.collections-service.entrypoints=web
+      - traefik.http.routers.collections-service.rule=PathPrefix(`/collections-service`)
+      - traefik.http.routers.collections-service.middlewares=collections-strip
+      - traefik.http.middlewares.collections-strip.stripprefix.prefixes=/collections-service
+      - traefik.http.services.collections-service.loadbalancer.server.port=8080
     command:
       - "-p"
       - "/collections-service/dev"

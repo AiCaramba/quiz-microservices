@@ -1,4 +1,4 @@
-package com.quiz.collectionservice.model;
+package com.quiz.collections.model;
 
 import jakarta.persistence.*;
 
